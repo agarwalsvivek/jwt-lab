@@ -1,0 +1,10 @@
+[project]
+name = "jwt-lab"
+version = "1.0.0"
+description = "Hands-on lab: JWT storage strategies and XSS in React (intentionally vulnerable, localhost only)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.uv]
+package = false
