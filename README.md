@@ -8,31 +8,36 @@ A small Python (Flask) + React lab for two topics from your study plan:
 ## Setup
 
 These instructions are for **WSL2 (Ubuntu)**. Run every command in the WSL
-terminal, not in PowerShell or CMD. You need Python 3.9+ and a browser with
-internet access (React and DOMPurify load from the unpkg CDN).
+terminal, not in PowerShell or CMD. You need a browser with internet access
+(React and DOMPurify load from the unpkg CDN).
 
-One-time setup. Ubuntu leaves out `venv` by default, and it uses `python3`
-instead of `python`:
+The lab uses [uv](https://docs.astral.sh/uv/) to manage Python and the
+dependencies. If `uv --version` does not work, install it once, then open a new
+terminal:
 
 ```bash
-sudo apt update
-sudo apt install -y python3 python3-venv python3-pip
+curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
+
+You do not need to install Python yourself. uv uses the version in
+`.python-version` and downloads it if it is missing.
 
 Keep the project in the Linux filesystem (for example `~/Projects/...`), not
 under `/mnt/c/...`, because file access there is much slower.
 
 ```bash
 cd ~/Projects/auth/jwt-lab
-python3 -m venv .venv
+uv sync                            # creates .venv and installs the locked versions
 source .venv/bin/activate
-pip install -r requirements.txt
 python app.py                      # http://localhost:5000
 ```
 
 Once the venv is active, `python` refers to the venv's Python 3, so the rest of
 the lab uses `python`. Run `source .venv/bin/activate` again in each new WSL
-terminal.
+terminal, or skip activation and put `uv run` in front of a command, for example
+`uv run python app.py`.
+
+To add a package, use `uv add <package>`. The venv does not include `pip`.
 
 Open the lab in your normal **Windows browser** at `http://localhost:5000`.
 WSL2 forwards `localhost` to Windows automatically. If the page does not load:
