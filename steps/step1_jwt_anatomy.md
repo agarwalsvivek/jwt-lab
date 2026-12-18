@@ -11,34 +11,34 @@ detect tampering. It does **not** hide the contents.
 
 ## Do
 
-1. Start the server: `python app.py`
-2. In a second terminal (same venv) get a token:
+1. Start the server: `uv run app.py`
+2. In a second terminal, get a token:
    ```bash
-   python tools/jwt_tools.py login alice alice-pass
+   uv run tools/jwt_tools.py login alice alice-pass
    ```
    Copy the long string it prints.
 3. Decode it (no secret needed):
    ```bash
-   python tools/jwt_tools.py decode <TOKEN>
+   uv run tools/jwt_tools.py decode <TOKEN>
    ```
 4. Use it:
    ```bash
-   python tools/jwt_tools.py me <TOKEN>
+   uv run tools/jwt_tools.py me <TOKEN>
    ```
 5. Tamper with it. This changes `sub` from `alice` to `mallory` but keeps the old signature:
    ```bash
-   python tools/jwt_tools.py tamper <TOKEN>
-   python tools/jwt_tools.py me <TAMPERED_TOKEN>
+   uv run tools/jwt_tools.py tamper <TOKEN>
+   uv run tools/jwt_tools.py me <TAMPERED_TOKEN>
    ```
 6. Open `app.py` and find `make_token` and `current_claims`. Note `exp`
    (15 minutes) and `algorithms=[JWT_ALG]` in the decode call.
 
 7. All in one
    ```bash
-   T=$(python tools/jwt_tools.py login alice alice-pass)
-   python tools/jwt_tools.py decode "$T"          # signature should say 32 bytes
-   python tools/jwt_tools.py me "$T"              # should be 200 and alice
-   python tools/jwt_tools.py me "$(python tools/jwt_tools.py tamper "$T")"   # should be 401
+   T=$(uv run tools/jwt_tools.py login alice alice-pass)
+   uv run tools/jwt_tools.py decode "$T"          # signature should say 32 bytes
+   uv run tools/jwt_tools.py me "$T"              # should be 200 and alice
+   uv run tools/jwt_tools.py me "$(uv run tools/jwt_tools.py tamper "$T")"   # should be 401
    ```
 
 ## Observe

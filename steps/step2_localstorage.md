@@ -9,7 +9,7 @@
 analytics snippets, and injected XSS.
 
 ## Do
-1. `python tools/jwt_tools.py reset`, then open <http://localhost:5000/static/local.html>
+1. `uv run tools/jwt_tools.py reset`, then open <http://localhost:5000/static/local.html>
 2. Log in as `alice` / `alice-pass`.
 3. Open DevTools:
    * **Application** (Chrome/Edge) or **Storage** (Firefox) tab, then Local Storage, `http://localhost:5000`.

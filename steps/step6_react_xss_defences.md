@@ -13,8 +13,8 @@ and two layers of defence (sanitize, CSP).
 ## Do
 ### 6a: three modes, one payload
 ```bash
-python tools/jwt_tools.py reset
-python tools/jwt_tools.py comment mallory mallory-pass --file payloads/01_steal_localstorage.txt
+uv run tools/jwt_tools.py reset
+uv run tools/jwt_tools.py comment mallory mallory-pass --file payloads/01_steal_localstorage.txt
 ```
 Log in as alice on `local.html` and cycle the dropdown: `safe`, `unsafe`, `sanitized`.
 After each switch, check `loot`. Only `unsafe` should add an entry. In `sanitized` mode, inspect the
@@ -22,7 +22,7 @@ element in DevTools (Elements tab): DOMPurify keeps the `<img>` but removes the 
 
 ### 6b: the `javascript:` URL
 ```bash
-python tools/jwt_tools.py comment mallory mallory-pass --text "click my site" --website "javascript:fetch('/attacker/collect?d=JSURL_CLICKED')"
+uv run tools/jwt_tools.py comment mallory mallory-pass --text "click my site" --website "javascript:fetch('/attacker/collect?d=JSURL_CLICKED')"
 ```
 In `safe` mode, click the website link as alice and check `loot` and the browser console. React 18 logs
 a warning about `javascript:` URLs. I am not certain whether your React version blocks them or only warns, so
@@ -32,7 +32,7 @@ The fix is to validate on the server and/or client: only allow `http:` and `http
 ### 6c: add a CSP
 Stop the server (Ctrl+C) and restart it with the policy on:
 ```bash
-LAB_CSP=1 python app.py
+LAB_CSP=1 uv run app.py
 ```
 Hard-refresh `local.html?render=unsafe` as alice (payload 01 still stored; if not, repost it). Open the
 Console: you should see a violation about refusing to execute an inline event handler, and `loot`

@@ -11,11 +11,11 @@ The lab uses that to model a same-site-but-different-origin attacker (think a vu
 subdomain). Cross-site behaviour depends on browser details, so treat what you observe as the ground truth.
 
 ## Do
-1. Restart the normal server (`python app.py`, no CSP flag), clear state, open
+1. Restart the normal server (`uv run app.py`, no CSP flag), clear state, open
    <http://localhost:5000/static/cookie.html> and log in as alice (cookie strategy).
 2. In a second terminal, serve the attacker page on port 5001:
    ```bash
-   python -m http.server 5001 --directory attacker
+   uv run -m http.server 5001 --directory attacker
    ```
 3. In the same browser, visit <http://localhost:5001/csrf.html>. It auto-submits a hidden form to
    `http://localhost:5000/api/transfer`.
@@ -27,7 +27,7 @@ subdomain). Cross-site behaviour depends on browser details, so treat what you o
    your browser did not send the cookie; note that and tell me what you saw.)
 5. **Fix it.** Stop the lab server, restart with the Origin check:
    ```bash
-   LAB_CSRF=1 python app.py
+   LAB_CSRF=1 uv run app.py
    ```
    Log in again, repeat step 3. The response is `403` and no new transfer is recorded.
    Read `csrf_origin_check` in `app.py`.

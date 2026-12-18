@@ -28,14 +28,11 @@ under `/mnt/c/...`, because file access there is much slower.
 ```bash
 cd ~/Projects/auth/jwt-lab
 uv sync                            # creates .venv and installs the locked versions
-source .venv/bin/activate
-python app.py                      # http://localhost:5000
+uv run app.py                      # http://localhost:5000
 ```
 
-Once the venv is active, `python` refers to the venv's Python 3, so the rest of
-the lab uses `python`. Run `source .venv/bin/activate` again in each new WSL
-terminal, or skip activation and put `uv run` in front of a command, for example
-`uv run python app.py`.
+Every Python command in the lab starts with `uv run`, which uses the project's
+`.venv`. You do not need to activate it, even in a new terminal.
 
 To add a package, use `uv add <package>`. The venv does not include `pip`.
 
@@ -49,10 +46,10 @@ WSL2 forwards `localhost` to Windows automatically. If the page does not load:
   exposes the app to your network, which is risky because it is intentionally
   vulnerable. Change it back afterwards.
 
-Optional check of the backend (in a second WSL terminal, after activating the venv):
+Optional check of the backend (in a second WSL terminal):
 
 ```bash
-python -m unittest discover -s tests -v
+uv run -m unittest discover -s tests -v
 ```
 
 Always use `http://localhost:5000` (not `127.0.0.1`) so cookies and the Origin
@@ -97,8 +94,8 @@ steps/                 The guides
 ## Useful commands
 
 ```bash
-python tools/jwt_tools.py reset    # clear comments + attacker loot between steps
-python tools/jwt_tools.py loot     # see what the attacker collected
+uv run tools/jwt_tools.py reset    # clear comments + attacker loot between steps
+uv run tools/jwt_tools.py loot     # see what the attacker collected
 ```
 The index page also has a button that clears localStorage and the cookie.
 The server accepts a Bearer header **or** the cookie, so log out before you

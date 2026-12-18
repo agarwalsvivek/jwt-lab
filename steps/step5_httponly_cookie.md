@@ -8,26 +8,26 @@ attaches it to same-site requests automatically and JavaScript cannot read it. T
 front end (`auth-cookie.js`) never touches the token.
 
 ## Do
-1. `python tools/jwt_tools.py reset`, clear browser state with the index page's reset button.
+1. `uv run tools/jwt_tools.py reset`, clear browser state with the index page's reset button.
 2. Open <http://localhost:5000/static/cookie.html>, log in as alice.
 3. DevTools, Application/Storage, Cookies: find `access_token`. Confirm **HttpOnly** is ticked.
    Also look at Local Storage: empty.
 4. In the Console run `document.cookie`. The token is not listed.
 5. **5a: theft attempt.**
    ```bash
-   python tools/jwt_tools.py comment mallory mallory-pass --file payloads/02_steal_cookie.txt
+   uv run tools/jwt_tools.py comment mallory mallory-pass --file payloads/02_steal_cookie.txt
    ```
    Alice loads `cookie.html?render=unsafe`. `loot` should show `COOKIE:[]`.
 6. **5b: abuse in place.** Attacker posts a payload that acts as the victim:
    ```bash
-   python tools/jwt_tools.py reset
-   python tools/jwt_tools.py comment mallory mallory-pass --file payloads/05_act_as_victim.txt
+   uv run tools/jwt_tools.py reset
+   uv run tools/jwt_tools.py comment mallory mallory-pass --file payloads/05_act_as_victim.txt
    ```
    Alice loads `?render=unsafe`. A new comment authored by **alice** appears. She never typed it.
 7. **5c: data theft by proxy.**
    ```bash
-   python tools/jwt_tools.py reset
-   python tools/jwt_tools.py comment mallory mallory-pass --file payloads/06_read_me_endpoint.txt
+   uv run tools/jwt_tools.py reset
+   uv run tools/jwt_tools.py comment mallory mallory-pass --file payloads/06_read_me_endpoint.txt
    ```
    Alice loads `?render=unsafe`. `loot` shows the response of `/api/me`, fetched with her cookie.
 

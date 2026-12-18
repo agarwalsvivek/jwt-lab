@@ -1,4 +1,4 @@
-"""Backend smoke tests. Run from the project root:  python -m unittest -v"""
+"""Backend smoke tests. Run from the project root:  uv run -m unittest discover -s tests -v"""
 import os
 import sys
 import unittest

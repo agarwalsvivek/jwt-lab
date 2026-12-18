@@ -9,18 +9,18 @@ you are logged out (real apps pair this with a refresh mechanism, often a
 refresh-token cookie).
 
 ## Do
-1. `python tools/jwt_tools.py reset` and use the index page's reset button
+1. `uv run tools/jwt_tools.py reset` and use the index page's reset button
    (or `localStorage.clear()` in the console) so no old token lingers.
 2. Open <http://localhost:5000/static/memory.html>, log in as alice. Refresh. You are logged out.
 3. **4a: replay the Step 3 payload.**
    ```bash
-   python tools/jwt_tools.py comment mallory mallory-pass --file payloads/01_steal_localstorage.txt
+   uv run tools/jwt_tools.py comment mallory mallory-pass --file payloads/01_steal_localstorage.txt
    ```
    Log in as alice on `memory.html?render=unsafe`. Check `loot`: you should see `LS:null`.
 4. **4b: the page's own API is reachable.** Post and load this payload:
    ```bash
-   python tools/jwt_tools.py reset
-   python tools/jwt_tools.py comment mallory mallory-pass --file payloads/03_call_auth_global.txt
+   uv run tools/jwt_tools.py reset
+   uv run tools/jwt_tools.py comment mallory mallory-pass --file payloads/03_call_auth_global.txt
    ```
    Log in as alice, reload with `?render=unsafe`, check `loot`. You should see
    `AUTH:{"Authorization":"Bearer eyJ..."}`.
@@ -28,8 +28,8 @@ refresh-token cookie).
 5. **4c: sniffing fetch.** Hide the global in your head (imagine you refactored it into an ES module). The
    next payload patches `window.fetch` to copy the Authorization header from future requests:
    ```bash
-   python tools/jwt_tools.py reset
-   python tools/jwt_tools.py comment mallory mallory-pass --file payloads/04_patch_fetch.txt
+   uv run tools/jwt_tools.py reset
+   uv run tools/jwt_tools.py comment mallory mallory-pass --file payloads/04_patch_fetch.txt
    ```
    Log in as alice, reload with `?render=unsafe`, then click **Who am I?**. Check `loot` for `SNIFFED:Bearer ...`.
 

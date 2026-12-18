@@ -1,12 +1,12 @@
 """Command-line helpers for the lab (standard library only).
 
-  python tools/jwt_tools.py login alice alice-pass       # print a JWT
-  python tools/jwt_tools.py decode <TOKEN>               # show header + payload
-  python tools/jwt_tools.py tamper <TOKEN>               # change sub to 'mallory', keep old signature
-  python tools/jwt_tools.py me <TOKEN>                   # call GET /api/me with the token
-  python tools/jwt_tools.py comment mallory mallory-pass --file payloads/01_steal_localstorage.txt
-  python tools/jwt_tools.py loot                         # what the attacker collected
-  python tools/jwt_tools.py reset                        # clear comments, loot, transfers
+  uv run tools/jwt_tools.py login alice alice-pass       # print a JWT
+  uv run tools/jwt_tools.py decode <TOKEN>               # show header + payload
+  uv run tools/jwt_tools.py tamper <TOKEN>               # change sub to 'mallory', keep old signature
+  uv run tools/jwt_tools.py me <TOKEN>                   # call GET /api/me with the token
+  uv run tools/jwt_tools.py comment mallory mallory-pass --file payloads/01_steal_localstorage.txt
+  uv run tools/jwt_tools.py loot                         # what the attacker collected
+  uv run tools/jwt_tools.py reset                        # clear comments, loot, transfers
 """
 import argparse
 import base64
