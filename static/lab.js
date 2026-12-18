@@ -27,7 +27,7 @@ async function api(path, options = {}) {
 // The heart of the XSS lesson: three ways to render user-controlled text.
 // ---------------------------------------------------------------------------
 function CommentBody({ text, mode }) {
-  console.log(`text: ${text}`);
+  console.log(`mode: ${mode}, text: ${text}`);
   if (mode === "unsafe") {
     // DANGEROUS: React inserts this string as raw HTML.
     return h("p", { dangerouslySetInnerHTML: { __html: text } });
@@ -40,6 +40,7 @@ function CommentBody({ text, mode }) {
   return h("p", null, text);
 }
 
+// eslint-disable-next-line no-redeclare
 function Comment({ comment, mode }) {
   return h(
     "div",
